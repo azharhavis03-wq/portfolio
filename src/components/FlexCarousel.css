@@ -1,0 +1,101 @@
+.flex-carousel {
+  --carousel-width: min(560px, 56vw);
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  height: 740px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  isolation: isolate;
+  cursor: grab;
+}
+.flex-carousel[data-dragging='true'] { cursor: grabbing; }
+.flex-carousel:focus-visible { outline: 1px solid rgba(66, 220, 229, .6); outline-offset: 4px; border-radius: 18px; }
+.flex-carousel__track { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
+.flex-carousel__item {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  width: min(360px, 38vw);
+  max-width: 82%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(calc(-50% + var(--carousel-offset) * 104%), 12px, 0) scale(.96);
+  transition: width 860ms cubic-bezier(.16, 1, .3, 1), transform 860ms cubic-bezier(.16, 1, .3, 1), opacity 700ms ease, visibility 700ms;
+  pointer-events: none;
+}
+.flex-carousel__panel { width: 100%; animation: flex-carousel-swap 680ms cubic-bezier(.2,.75,.25,1) both; }
+.flex-carousel__item.is-active,
+.flex-carousel__item.is-prev,
+.flex-carousel__item.is-next { visibility: visible; }
+.flex-carousel__item.is-active { z-index: 3; width: var(--carousel-width); opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); pointer-events: auto; }
+.flex-carousel__item:not(.is-active) { z-index: 1; opacity: .62; cursor: pointer; pointer-events: auto; }
+.flex-carousel__item:not(.is-active):hover { opacity: .82; }
+.flex-carousel__item:not(.is-active) .flex-carousel__caption { visibility: hidden; opacity: 0; }
+.flex-carousel__item:not(.is-active) .flex-carousel__placeholder strong,
+.flex-carousel__item:not(.is-active) .flex-carousel__placeholder small { visibility: hidden; }
+.flex-carousel__media {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 13px;
+  background: #11121c;
+  box-shadow: 0 22px 62px rgba(0,0,0,.32);
+}
+.flex-carousel__item.is-active .flex-carousel__media { margin-inline: auto; }
+.flex-carousel__item.is-prev .flex-carousel__media { clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 84%); transform: perspective(900px) rotateY(10deg); }
+.flex-carousel__item.is-next .flex-carousel__media { clip-path: polygon(0 0, 100% 15%, 100% 84%, 0 100%); transform: perspective(900px) rotateY(-10deg); }
+.flex-carousel__window-bar { display: flex; flex: 0 0 36px; align-items: center; gap: 9px; min-width: 0; padding: 0 10px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(22,25,39,.96); color: #e9e8f0; }
+.flex-carousel__window-icon { display: grid; place-items: center; flex: 0 0 23px; height: 23px; border-radius: 7px; background: linear-gradient(135deg,#4c82ff,#ab56d9); color: #fff; font-size: .85rem; }
+.flex-carousel__window-title { overflow: hidden; color: #d3d1dd; font-size: .76rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.flex-carousel__window-divider { width: 1px; height: 18px; margin-left: auto; background: rgba(255,255,255,.12); }
+.flex-carousel__window-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; color: #aaa9b5; font-size: .8rem; }
+.flex-carousel__window-controls i { font-style: normal; }
+.flex-carousel__image-area { position: relative; flex: 1 1 auto; width: 100%; min-height: 0; overflow: hidden; }
+.flex-carousel__image-area img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.flex-carousel__placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 9px; padding: 28px; overflow: hidden; background: radial-gradient(ellipse at 78% 20%, rgba(66,220,229,.3), transparent 38%), radial-gradient(ellipse at 16% 78%, rgba(255,79,145,.3), transparent 42%), linear-gradient(135deg,#171326,#0b1828 58%,#171020); }
+.flex-carousel__placeholder::before { content: ''; position: absolute; width: 65%; aspect-ratio: 1; right: -10%; top: -36%; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02); }
+.flex-carousel__placeholder strong { z-index: 1; color: #fff; font-size: clamp(1.25rem,2.2vw,2rem); }
+.flex-carousel__placeholder small { z-index: 1; color: #d0c8db; font-size: .8rem; }
+.flex-carousel__placeholder-window { position: absolute; inset: 12% 12% auto; height: 50%; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(5,9,20,.4); box-shadow: 0 14px 36px rgba(0,0,0,.3); }
+.flex-carousel__placeholder-window i { display: inline-block; width: 7px; height: 7px; margin: 12px 0 0 9px; border-radius: 50%; background: #ff4f91; }
+.flex-carousel__placeholder-window i:nth-child(2) { background: #ffbd6a; }
+.flex-carousel__placeholder-window i:nth-child(3) { background: #42dce5; }
+.flex-carousel__caption { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 22px 12px; text-align: center; transition: opacity 300ms ease; }
+.flex-carousel__eyebrow { color: #42dce5; font: 700 .68rem/1.3 ui-monospace,monospace; letter-spacing: .16em; text-transform: uppercase; }
+.flex-carousel__caption h3 { margin: 0; color: #f8f5fb; font-size: clamp(1.5rem,2.8vw,2.25rem); font-weight: 800; letter-spacing: -.04em; }
+.flex-carousel__caption p { margin: 0; color: #c7c7dc; line-height: 1.5; }
+.flex-carousel__count { color: #aaa6b3; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.flex-carousel__count i { margin: 0 5px; color: #ff4f91; font-style: normal; }
+.flex-carousel__details { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: flex-carousel-reveal 360ms ease both; }
+.flex-carousel__caption .flex-carousel__description { max-width: 540px; font-size: .9rem; }
+.flex-carousel__technologies { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+.flex-carousel__technologies span { color: #ff6aa3; font: 600 .75rem/1.3 ui-monospace,monospace; }
+.flex-carousel__detail-toggle { margin-top: 3px; padding: 9px 16px; border: 1px solid rgba(255,79,145,.48); border-radius: 999px; background: rgba(255,79,145,.1); color: #ffdbe9; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.flex-carousel__detail-toggle:hover,
+.flex-carousel__detail-toggle[aria-expanded='true'] { background: rgba(255,79,145,.24); border-color: #ff4f91; }
+.flex-carousel__reset { position: absolute; z-index: 5; top: 0; right: 0; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.1); border-radius: 15px; background: rgba(38,34,47,.76); color: #bcb7c4; font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(12px); }
+.flex-carousel__reset:hover { color: #fff; background: #3069ed; }
+@keyframes flex-carousel-swap {
+  from { opacity: 0; transform: translateY(12px) scale(.985); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@media (max-width: 768px) {
+  .flex-carousel { --carousel-width: min(76vw,520px); height: 670px; }
+  .flex-carousel__item { top: 70px; width: min(260px,34vw); max-width: 78%; }
+  .flex-carousel__media { height: 280px; }
+  .flex-carousel__caption { padding: 20px 8px 12px; }
+  .flex-carousel__caption .flex-carousel__description { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flex-carousel__item { transition: none; }
+  .flex-carousel__panel { animation: none; }
+}
